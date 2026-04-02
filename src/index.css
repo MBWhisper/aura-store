@@ -1,0 +1,426 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Tajawal:wght@300;400;500;700;800&family=Cairo:wght@400;600;700;800;900&display=swap');
+
+/* ============================================
+   CSS DESIGN TOKENS
+============================================ */
+:root {
+  /* Colors */
+  --bg-dark:      #04060d;
+  --bg-card:      rgba(255, 255, 255, 0.03);
+  --border:       rgba(255, 255, 255, 0.08);
+
+  /* Brand Gradient */
+  --primary:       #4a6fe3;
+  --primary-light: #818cf8;
+  --secondary:     #c084fc;
+  --accent:        #43e97b;
+
+  /* Text */
+  --text-primary:   #e2e8f0;
+  --text-secondary: #94a3b8;
+  --text-muted:     #475569;
+
+  /* Radius */
+  --radius-sm:  8px;
+  --radius-md:  14px;
+  --radius-lg:  20px;
+  --radius-xl:  28px;
+
+  /* Glass panel */
+  --panel-bg:     rgba(255, 255, 255, 0.03);
+  --panel-border: rgba(255, 255, 255, 0.08);
+  --bg-darker:    rgba(255, 255, 255, 0.02);
+  --bg-color:     #04060d;
+  --accent-color: #4a6fe3;
+  --accent-hover: #5d81f2;
+  --accent-glow:  rgba(74, 111, 227, 0.3);
+  --text-primary-r: #e2e8f0;
+  --card-radius:  20px;
+}
+
+/* ============================================
+   RESET & BASE
+============================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #04060d; }
+::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 10px; }
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-primary);
+  font-family: 'Tajawal', 'Cairo', sans-serif;
+  direction: rtl;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Outfit', 'Cairo', sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* ============================================
+   LAYOUT
+============================================ */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ============================================
+   GLASS COMPONENTS
+============================================ */
+.glass {
+  background: var(--panel-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--card-radius);
+}
+
+.glass-nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  background: rgba(4, 6, 13, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--panel-border);
+  box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+}
+
+/* ============================================
+   NAVBAR (Legacy Support)
+============================================ */
+.nav-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 76px;
+}
+
+.logo {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 900;
+  background: linear-gradient(90deg, #fff 30%, #9da0a5 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.04em;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.nav-link {
+  padding: 9px 18px;
+  border-radius: 50px;
+  color: #6b7280;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.93rem;
+  transition: all 0.25s;
+}
+
+.nav-link:hover, .nav-link.active-nav {
+  color: white;
+  background: rgba(255,255,255,0.08);
+}
+
+.cart-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #9da0a5;
+  transition: all 0.25s;
+  text-decoration: none;
+}
+.cart-btn:hover {
+  background: rgba(255,255,255,0.12);
+  color: white;
+  border-color: rgba(255,255,255,0.2);
+}
+
+/* ============================================
+   BUTTONS
+============================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 26px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: white;
+  box-shadow: 0 8px 24px rgba(74,111,227,0.35);
+}
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 36px rgba(74,111,227,0.5);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--primary-light);
+  border: 1px solid rgba(74,111,227,0.4);
+}
+.btn-outline:hover {
+  background: rgba(74,111,227,0.1);
+  border-color: rgba(74,111,227,0.7);
+}
+
+/* ============================================
+   HERO (legacy home page)
+============================================ */
+.hero {
+  padding: 140px 0 80px;
+  position: relative;
+  min-height: 85vh;
+  display: flex;
+  align-items: center;
+  background: var(--bg-dark);
+}
+
+.hero-bg-img {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  opacity: 0.15;
+  z-index: 0;
+  mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
+}
+
+.hero-content { position: relative; z-index: 1; max-width: 640px; }
+
+.hero-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 3.6rem;
+  line-height: 1.1;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  margin-bottom: 24px;
+  background: linear-gradient(135deg, #fff 0%, #88898e 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-desc {
+  font-size: 1.15rem;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  margin-bottom: 40px;
+}
+
+.primary-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: #fff;
+  border: none;
+  padding: 15px 36px;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 10px 28px var(--accent-glow);
+  text-decoration: none;
+}
+
+.primary-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 40px var(--accent-glow);
+}
+
+/* ============================================
+   PRODUCTS (legacy)
+============================================ */
+.section-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 2.4rem;
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  text-align: center;
+  margin-bottom: 48px;
+  color: white;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 28px;
+  margin-bottom: 80px;
+}
+
+.product-card {
+  padding: 0;
+  overflow: hidden;
+  border-radius: 20px;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+
+.product-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(74,111,227,0.35);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+}
+
+.product-img-wrapper {
+  border-radius: 0;
+  overflow: hidden;
+  position: relative;
+  aspect-ratio: 1;
+}
+
+.product-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.product-card:hover .product-img { transform: scale(1.06); }
+
+.product-info {
+  padding: 16px 20px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.product-name {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 0 0 4px 0;
+  color: white;
+}
+
+.product-cat {
+  color: var(--primary-light);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.product-price {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.3rem;
+  font-weight: 900;
+  color: white;
+}
+
+.add-btn {
+  margin: 16px 20px 20px;
+  background: rgba(74,111,227,0.12);
+  color: var(--primary-light);
+  border: 1px solid rgba(74,111,227,0.3);
+  padding: 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.9rem;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.add-btn:hover {
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  border-color: transparent;
+  color: white;
+}
+
+/* ============================================
+   ANIMATIONS
+============================================ */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in { animation: fadeIn 0.5s ease forwards; }
+
+/* ============================================
+   PRODUCT PAGE
+============================================ */
+.product-page-container { padding-top: 100px; padding-bottom: 120px; min-height: 100vh; background: var(--bg-dark); }
+
+/* ============================================
+   AI CHAT BUTTON
+============================================ */
+.ai-chat-btn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  border: none;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(74,111,227,0.4);
+  transition: transform 0.3s;
+  z-index: 1000;
+}
+
+.ai-chat-btn:hover { transform: scale(1.12); }
+
+/* ============================================
+   MOBILE UX
+============================================ */
+.mobile-sticky-cta { display: none !important; }
+
+@media (max-width: 768px) {
+  .product-grid-mobile { grid-template-columns: 1fr !important; }
+  .product-actions-desktop { display: none !important; }
+  .mobile-sticky-cta { display: flex !important; }
+  .filters-responsive { flex-direction: column; }
+
+  button, .add-btn, .add-to-cart-btn, .primary-btn, .btn {
+    min-height: 48px;
+  }
+
+  .product-grid { grid-template-columns: 1fr; }
+  .section-title { font-size: 1.8rem; }
+  .hero-title { font-size: 2.5rem; }
+}
